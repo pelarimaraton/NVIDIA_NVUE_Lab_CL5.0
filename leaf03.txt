@@ -1,0 +1,76 @@
+cumulus@leaf03:mgmt:~$ lsb_release -a
+No LSB modules are available.
+Distributor ID: Cumulus-Linux
+Description:    Cumulus Linux
+Release:        5.0.0
+Codename:       buster
+cumulus@leaf03:mgmt:~$ 
+cumulus@leaf03:mgmt:~$ nv config show
+- set:
+    bridge:
+      domain:
+        br_default:
+          vlan:
+            '100':
+              vni:
+                '1000100': {}
+    evpn:
+      enable: on
+    nve:
+      vxlan:
+        enable: on
+        source:
+          address: 10.10.10.3
+    router:
+      bgp:
+        autonomous-system: leaf
+        enable: on
+        router-id: 10.10.10.3
+    system:
+      hostname: leaf03
+    vrf:
+      default:
+        router:
+          bgp:
+            address-family:
+              ipv4-unicast:
+                enable: on
+                redistribute:
+                  connected:
+                    enable: on
+                route-export:
+                  to-evpn:
+                    enable: on
+              l2vpn-evpn:
+                enable: on
+            enable: on
+            neighbor:
+              swp48:
+                address-family:
+                  l2vpn-evpn:
+                    enable: on
+                remote-as: external
+                type: unnumbered
+    interface:
+      lo:
+        ip:
+          address:
+            10.10.10.3/32: {}
+        type: loopback
+      swp1:
+        bridge:
+          domain:
+            br_default:
+              access: 100
+      swp1,48:
+        link:
+          state:
+            up: {}
+        type: swp
+      vlan100:
+        ip:
+          address:
+            192.168.100.3/24: {}
+        type: svi
+        vlan: 100
+cumulus@leaf03:mgmt:~$ 

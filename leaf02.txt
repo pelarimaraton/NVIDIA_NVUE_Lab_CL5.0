@@ -1,0 +1,117 @@
+cumulus@leaf02:mgmt:~$ lsb_release -a
+No LSB modules are available.
+Distributor ID: Cumulus-Linux
+Description:    Cumulus Linux
+Release:        5.0.0
+Codename:       buster
+cumulus@leaf02:mgmt:~$ 
+cumulus@leaf02:mgmt:~$ nv config show
+- set:
+    bridge:
+      domain:
+        br_default:
+          vlan:
+            '100':
+              vni:
+                '1000100': {}
+    evpn:
+      enable: on
+    mlag:
+      backup:
+        10.10.10.1: {}
+      enable: on
+      init-delay: 10
+      mac-address: 44:38:39:BE:EF:BB
+      peer-ip: linklocal
+    nve:
+      vxlan:
+        enable: on
+        mlag:
+          shared-address: 10.10.10.12
+        source:
+          address: 10.10.10.2
+    router:
+      bgp:
+        autonomous-system: leaf
+        enable: on
+        router-id: 10.10.10.2
+      vrr:
+        enable: on
+    system:
+      hostname: leaf02
+    vrf:
+      default:
+        router:
+          bgp:
+            address-family:
+              ipv4-unicast:
+                enable: on
+                redistribute:
+                  connected:
+                    enable: on
+                route-export:
+                  to-evpn:
+                    enable: on
+              l2vpn-evpn:
+                enable: on
+            enable: on
+            neighbor:
+              swp48:
+                address-family:
+                  l2vpn-evpn:
+                    enable: on
+                remote-as: external
+                type: unnumbered
+    interface:
+      bond1:
+        bond:
+          lacp-bypass: on
+          member:
+            swp1: {}
+          mlag:
+            enable: on
+            id: 1
+        bridge:
+          domain:
+            br_default:
+              access: 100
+        link:
+          mtu: 9216
+        type: bond
+      lo:
+        ip:
+          address:
+            10.10.10.2/32: {}
+        type: loopback
+      peerlink:
+        bond:
+          member:
+            swp49: {}
+            swp50: {}
+        bridge:
+          domain:
+            br_default: {}
+        type: peerlink
+      peerlink.4094:
+        base-interface: peerlink
+        type: sub
+        vlan: 4094
+      swp1,48-50:
+        link:
+          state:
+            up: {}
+        type: swp
+      vlan100:
+        ip:
+          address:
+            192.168.100.2/24: {}
+          vrr:
+            address:
+              192.168.100.254/24: {}
+            enable: on
+            mac-address: 00:00:00:00:01:00
+            state:
+              up: {}
+        type: svi
+        vlan: 100
+cumulus@leaf02:mgmt:~$ 
